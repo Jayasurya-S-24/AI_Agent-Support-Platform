@@ -1,0 +1,20 @@
+# Node / React
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Python / Flask
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+
+# Environment files
+backend/.env
+frontend/.env
+
+# Editor
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
