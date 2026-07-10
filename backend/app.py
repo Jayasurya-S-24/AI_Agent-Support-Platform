@@ -13,7 +13,14 @@ from routes.email_routes import email_bp
 
 def create_app():
     app = Flask(__name__)
+
     app.config.from_object(Config)
+
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+        "pool_pre_ping": True,
+        "pool_recycle": 300,
+    }
+
     CORS(app)
 
     init_db(app)

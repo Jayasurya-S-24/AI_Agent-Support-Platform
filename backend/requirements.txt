@@ -6,3 +6,5 @@ PyJWT
 Werkzeug
 requests
 spacy
+psycopg2
+google-genai
