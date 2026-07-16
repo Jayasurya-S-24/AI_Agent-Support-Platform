@@ -1,128 +1,113 @@
-# 🤖 AI Agent Support Platform
+# 🤖 AI Agent Support Platform TRIAGO
 
-> An AI-powered omnichannel customer support platform for e-commerce that automates ticket classification, prioritization, routing, and resolution through intelligent workflows, role-based dashboards, and enterprise integrations.
-
----
-
-## 📌 Overview
-
-Modern customer support teams handle thousands of requests from emails, calls, chats, and customer portals. Manual ticket triage often leads to delayed responses, inconsistent prioritization, and missed service-level agreements (SLAs).
-
-The **AI Agent Support Platform** centralizes customer interactions into a unified system and leverages AI to automatically classify, summarize, prioritize, and route support tickets to the appropriate teams.
+> AI-powered omnichannel customer support platform that automates ticket classification, prioritization, routing, and resolution using intelligent workflows and enterprise integrations.
 
 ---
 
-## ✨ Key Features
+## 📖 Overview
 
-* 🤖 AI-powered ticket classification and prioritization
-* 📄 Automatic complaint summarization
-* 🔁 Duplicate ticket detection
-* 👥 Role-Based Access Control (RBAC)
-* 📧 Email automation with n8n
-* 🎫 Jira integration for enterprise ticket management
-* 📊 Analytics dashboard with ticket insights
-* 💬 AI chatbot for customer assistance
-* 🔒 Secure authentication using backend-managed sessions
-* 📈 Real-time ticket tracking and status management
+The **AI Agent Support Platform** streamlines customer support by bringing emails, calls, chats, and customer requests into one centralized platform.
+
+Using AI, the system automatically:
+
+- 🏷️ Classifies support tickets
+- ⚡ Prioritizes requests
+- 📝 Generates complaint summaries
+- 🔀 Routes tickets to the right team
+- 📊 Provides real-time analytics
+- 🤖 Assists users through an AI chatbot
+
+---
+
+## ✨ Features
+
+- 🤖 AI Ticket Classification
+- ⚡ Smart Ticket Prioritization
+- 📝 AI Complaint Summarization
+- 🔁 Duplicate Ticket Detection
+- 👥 Role-Based Access Control (RBAC)
+- 📧 Automated Email Workflows
+- 🎫 Jira Integration
+- 💬 AI Customer Chatbot
+- 📊 Analytics Dashboard
+- 🔒 Secure Session Authentication
 
 ---
 
 ## 👥 User Roles
 
-### Administrator
-
-* System overview
-* User & role management
-* Ticket monitoring
-* Analytics dashboard
-* Platform settings
-
-### Call Centre Team
-
-* High & Critical priority queue
-* Customer call notes
-* Ticket escalation
-* AI-generated summaries
-
-### Email Team
-
-* Medium priority ticket queue
-* AI-generated email drafts
-* Email workflow automation
-* Ticket updates
-
-### Customer
-
-* Raise complaints
-* Track complaint status
-* Complaint history
-* AI chatbot support
+| Role | Responsibilities |
+|------|------------------|
+| 👑 Admin | Manage users, monitor tickets, analytics, platform settings |
+| 📞 Call Centre | Handle high-priority tickets, escalations, call notes |
+| 📧 Email Team | Process medium-priority tickets and AI-generated emails |
+| 🙋 Customer | Raise complaints, track tickets, interact with AI chatbot |
 
 ---
 
-## 🏗️ System Architecture
+## 🏗️ Architecture
 
 ```text
-Customers / Support Teams
-            │
-            ▼
-React + TypeScript Frontend
-            │
-            ▼
-Flask REST API
-            │
-            ▼
-PostgreSQL Database
-            │
- ┌──────────┴──────────┐
- │                     │
- ▼                     ▼
-AI Services        Jira Integration
- │                     │
- └──────────┬──────────┘
-            ▼
-      n8n Workflows
+Customers
+     │
+     ▼
+React + TypeScript
+     │
+     ▼
+ Flask REST API
+     │
+     ▼
+ PostgreSQL
+     │
+ ┌───┴───────────────┐
+ │                   │
+ ▼                   ▼
+AI Services      Jira API
+ │
+ ▼
+n8n Automation
 ```
 
 ---
 
-## 🛠️ Technology Stack
+# 🛠️ Tech Stack
 
 ### Frontend
 
-* React 18
-* TypeScript
-* Vite
-* Tailwind CSS
-* React Router
-* Axios
-* React Hook Form
-* Context API
-* Lucide React
+<p>
+<img src="https://skillicons.dev/icons?i=react,ts,vite,tailwind" />
+</p>
 
 ### Backend
 
-* Flask
-* SQLAlchemy
-* PostgreSQL
+<p>
+<img src="https://skillicons.dev/icons?i=python,flask,postgresql" />
+</p>
 
 ### AI & Automation
 
-* Hugging Face
-* spaCy
-* OpenAI / Gemini
-* n8n
+<p>
+<img src="https://skillicons.dev/icons?i=python" />
+<img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black"/>
+<img src="https://img.shields.io/badge/spaCy-09A3D5?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white"/>
+<img src="https://img.shields.io/badge/Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white"/>
+<img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white"/>
+</p>
 
-### Integrations
+### Tools & Integrations
 
-* Jira REST API
+<p>
+<img src="https://skillicons.dev/icons?i=git,github,vscode" />
+<img src="https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white"/>
+</p>
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
-AI-Agent-Support-Platform/
+AI-Agent-Support-Platform
 │
 ├── frontend/
 │   ├── src/
@@ -141,7 +126,7 @@ AI-Agent-Support-Platform/
 
 ---
 
-## 🚀 Getting Started
+# 🚀 Getting Started
 
 ### Clone Repository
 
@@ -156,6 +141,8 @@ cd AI-Agent-Support-Platform
 cd backend
 
 python -m venv venv
+
+# Activate
 
 # Windows
 venv\Scripts\activate
@@ -174,79 +161,59 @@ flask run
 cd frontend
 
 npm install
-
 npm run dev
 ```
 
-Frontend:
+**Frontend:** http://localhost:5173
 
-```
-http://localhost:5173
-```
-
-Backend:
-
-```
-http://127.0.0.1:5000
-```
+**Backend:** http://127.0.0.1:5000
 
 ---
 
-## 🔐 Security
+## 🔒 Security
 
-* Role-Based Access Control (RBAC)
-* Protected Routes
-* Secure backend-managed authentication
-* Session-based authorization
-* Input validation
-* Secure API communication
-* No JWT storage in localStorage
-* XSS-aware rendering practices
+- RBAC Authentication
+- Protected Routes
+- Backend Session Management
+- Secure API Communication
+- Input Validation
+- XSS-aware Rendering
 
 ---
 
-## 📊 Future Enhancements
+## 📈 Roadmap
 
-* AI-powered sentiment analysis
-* Voice-to-ticket transcription
-* Multi-language customer support
-* Predictive SLA breach alerts
-* Real-time notifications
-* Advanced analytics dashboard
-* AI recommendation engine
-* Knowledge base generation
+- Sentiment Analysis
+- Voice-to-Ticket Conversion
+- Predictive SLA Alerts
+- Multi-language Support
+- AI Recommendation Engine
+- Knowledge Base Generation
+- Real-time Notifications
 
 ---
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-
 ```bash
+# Create a new branch
 git checkout -b feature/your-feature
-```
 
-3. Commit your changes
-
-```bash
+# Commit changes
 git commit -m "Add new feature"
-```
 
-4. Push to your branch
-
-```bash
+# Push
 git push origin feature/your-feature
 ```
 
-5. Open a Pull Request
+Then open a Pull Request 🚀
 
 ---
 
 ## 📄 License
 
-This project is developed for educational, research, and portfolio purposes. A production license may be added in future releases.
+This project is intended for **educational, research, and portfolio** purposes.
 
 ---
 
-
+⭐ If you found this project helpful, consider giving it a **Star** on GitHub!
