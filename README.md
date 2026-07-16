@@ -1,4 +1,4 @@
-# 🤖 AI Agent Support Platform TRIAGO
+# 🤖  TRIAGO AI Agent Support Platform
 
 > AI-powered omnichannel customer support platform that automates ticket classification, prioritization, routing, and resolution using intelligent workflows and enterprise integrations.
 
