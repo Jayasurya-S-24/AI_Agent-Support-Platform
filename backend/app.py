@@ -27,6 +27,10 @@ def create_app():
     app.register_blueprint(integration_bp, url_prefix="/api/integrations")
     app.register_blueprint(email_bp, url_prefix="/api/email")
 
+    @app.get("/")
+    def index():
+        return {"status": "ok", "message": "AI Agent Support Platform API is running"}
+
     @app.get("/health")
     def health():
         return {"status": "ok", "message": "Backend running"}
