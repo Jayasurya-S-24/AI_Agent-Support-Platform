@@ -1,0 +1,92 @@
+{
+  "name": "Resolved Ticket Closure Email",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "closure-email",
+        "responseMode": "onReceived"
+      },
+      "id": "closure-webhook",
+      "name": "Closure Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.status }}",
+              "operation": "equals",
+              "value2": "RESOLVED"
+            }
+          ]
+        }
+      },
+      "id": "resolved-check",
+      "name": "Is Resolved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "support@example.com",
+        "toEmail": "={{ $json.customer_email }}",
+        "subject": "=Your support ticket {{$json.ticket_id}} has been resolved",
+        "emailType": "text",
+        "message": "=Hello, your ticket {{$json.ticket_id}} regarding '{{$json.subject}}' has been resolved. If you need further assistance, please contact support."
+      },
+      "id": "send-closure-email",
+      "name": "Send Closure Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [
+        780,
+        300
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "SMTP_CREDENTIAL_ID",
+          "name": "SMTP"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Closure Webhook": {
+      "main": [
+        [
+          {
+            "node": "Is Resolved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Resolved?": {
+      "main": [
+        [
+          {
+            "node": "Send Closure Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1",
+  "meta": {}
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Jira Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jira-sync",
+        "responseMode": "onReceived"
+      },
+      "id": "jira-webhook",
+      "name": "Jira Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $json.body || $json; return [{ json: { jira_key: payload.issue?.key || payload.jira_key, jira_status: payload.issue?.fields?.status?.name || payload.status, summary: payload.issue?.fields?.summary || payload.summary, raw_event: payload } }];"
+      },
+      "id": "normalize-jira",
+      "name": "Normalize Jira Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5000/api/integrations/webhook/jira",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "update-flask",
+      "name": "Update Flask Ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [
+        800,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Jira Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize Jira Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Jira Event": {
+      "main": [
+        [
+          {
+            "node": "Update Flask Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1",
+  "meta": {}
+}

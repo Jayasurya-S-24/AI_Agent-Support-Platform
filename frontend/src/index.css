@@ -109,3 +109,12 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+@layer components {
+  .table-heading {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase text-gray-500;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm text-gray-700;
+  }
+}
